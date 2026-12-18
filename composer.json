@@ -25,7 +25,8 @@
         "fzaninotto/faker": "^1.7",
         "vimeo/psalm": "^4",
         "kriswallsmith/buzz": "^1.0",
-        "php-coveralls/php-coveralls": "^2.1"
+        "php-coveralls/php-coveralls": "^2.1",
+        "phpstan/phpstan": "^2"
     },
     "autoload": {
         "psr-4": {
