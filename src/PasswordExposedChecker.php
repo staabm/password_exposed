@@ -221,7 +221,13 @@ class PasswordExposedChecker extends AbstractPasswordExposedChecker
         }
 
         // If the platform can run verification checks well enough, get
-        // latest remote bundle and verify it.
+        // latest remote bundle and verify it. Serialize this across processes,
+        // so concurrent requests don't download and write the bundle at once.
+        $lockHandle = @fopen($ourCertaintyDataDir.'/.certainty.lock', 'c');
+        if (is_resource($lockHandle)) {
+            flock($lockHandle, LOCK_EX);
+        }
+
         try {
             // Try the replication server first, since the upstream server
             // is under tremendous load.
@@ -234,6 +240,11 @@ class PasswordExposedChecker extends AbstractPasswordExposedChecker
         } catch (ClientExceptionInterface $ex) {
             // Fallback to the main server.
             return (new RemoteFetch($ourCertaintyDataDir))->getLatestBundle();
+        } finally {
+            if (is_resource($lockHandle)) {
+                flock($lockHandle, LOCK_UN);
+                fclose($lockHandle);
+            }
         }
     }
 }
