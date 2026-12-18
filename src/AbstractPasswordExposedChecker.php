@@ -141,10 +141,18 @@ abstract class AbstractPasswordExposedChecker implements PasswordExposedCheckerI
         $hash = strtoupper($hash);
         $hashSuffix = substr($hash, 5);
 
-        $lines = array_filter(explode("\r\n", $responseBody));
+        // Accept any line ending and ignore blank or malformed lines,
+        // so a response without "\r\n" or with trailing whitespace can
+        // neither trigger warnings nor hide an exposed password.
+        $lines = preg_split("/\r\n|\n|\r/", trim($responseBody));
 
         foreach ($lines as $line) {
-            list($exposedHashSuffix, $occurrences) = explode(':', $line);
+            $colonPos = strpos($line, ':');
+            if ($colonPos === false) {
+                continue;
+            }
+
+            $exposedHashSuffix = trim(substr($line, 0, $colonPos));
             if (hash_equals($hashSuffix, $exposedHashSuffix)) {
                 return PasswordStatus::EXPOSED;
             }
