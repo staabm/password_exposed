@@ -14,7 +14,7 @@ class PasswordStatusParsingTest extends TestCase
     private const OTHER = '00000000000000000000000000000000000';
 
     /**
-     * @return array
+     * @return array<string, array{string, string}>
      */
     public function responseProvider(): array
     {

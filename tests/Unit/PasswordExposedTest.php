@@ -20,12 +20,15 @@ class PasswordExposedTest extends TestCase
         $this->checker = new PasswordExposedChecker(null, $cache);
     }
 
-    public function testFunctionExists()
+    public function testFunctionExists(): void
     {
         $this->assertTrue(function_exists('password_exposed'));
     }
 
-    public function exposedPasswordsProvider()
+    /**
+     * @return list<array{string}>
+     */
+    public function exposedPasswordsProvider(): array
     {
         return [
             ['test'],
@@ -37,7 +40,7 @@ class PasswordExposedTest extends TestCase
     /**
      * @dataProvider exposedPasswordsProvider
      */
-    public function testExposedPasswords($password)
+    public function testExposedPasswords(string $password): void
     {
         $this->assertEquals($this->checker->passwordExposed($password), PasswordStatus::EXPOSED);
         $this->assertEquals(password_exposed($password), PasswordStatus::EXPOSED);
@@ -45,7 +48,7 @@ class PasswordExposedTest extends TestCase
         $this->assertTrue(password_is_exposed($password));
     }
 
-    public function testNotExposedPasswords()
+    public function testNotExposedPasswords(): void
     {
         $this->assertEquals(
             $this->checker->passwordExposed($this->getPasswordUnlikelyToBeExposed()),
@@ -62,7 +65,7 @@ class PasswordExposedTest extends TestCase
         );
     }
 
-    private function getPasswordUnlikelyToBeExposed()
+    private function getPasswordUnlikelyToBeExposed(): string
     {
         $faker = Factory::create();
 
