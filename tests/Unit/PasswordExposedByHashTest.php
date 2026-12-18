@@ -20,15 +20,15 @@ class PasswordExposedByHashTest extends TestCase
         $this->checker = new PasswordExposedChecker(null, $cache);
     }
 
-    public function testFunctionExists()
+    public function testFunctionExists(): void
     {
         $this->assertTrue(function_exists('password_exposed_by_hash'));
     }
 
     /**
-     * @return array
+     * @return list<array{string}>
      */
-    public function exposedPasswordHashProvider()
+    public function exposedPasswordHashProvider(): array
     {
         return [
             [sha1('test')],
@@ -42,7 +42,7 @@ class PasswordExposedByHashTest extends TestCase
      *
      * @param string $hash
      */
-    public function testExposedPasswords($hash)
+    public function testExposedPasswords(string $hash): void
     {
         $this->assertEquals($this->checker->passwordExposedByHash($hash), PasswordStatus::EXPOSED);
         $this->assertEquals(password_exposed_by_hash($hash), PasswordStatus::EXPOSED);
@@ -50,7 +50,7 @@ class PasswordExposedByHashTest extends TestCase
         $this->assertTrue(password_is_exposed_by_hash($hash));
     }
 
-    public function testNotExposedPasswords()
+    public function testNotExposedPasswords(): void
     {
         $this->assertEquals(
             $this->checker->passwordExposedByHash($this->getPasswordHashUnlikelyToBeExposed()),

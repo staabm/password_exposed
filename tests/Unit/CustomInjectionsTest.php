@@ -15,7 +15,7 @@ use Symfony\Component\Cache\Adapter\NullAdapter;
 
 class CustomInjectionsTest extends TestCase
 {
-    public function testConnection()
+    public function testConnection(): void
     {
         $cache = new NullAdapter();
 
@@ -25,7 +25,7 @@ class CustomInjectionsTest extends TestCase
         $this->assertFalse($passwordExposedChecker->isExposed($this->getPasswordHashUnlikelyToBeExposed()));
     }
 
-    public function testCustomLibrary()
+    public function testCustomLibrary(): void
     {
         $client = new FileGetContents(Psr17FactoryDiscovery::findResponseFactory());
         $cache = new FilesystemAdapter('test', 3600, __DIR__.'/../../cache/symfony');
@@ -36,7 +36,7 @@ class CustomInjectionsTest extends TestCase
         $this->assertEquals(PasswordStatus::NOT_EXPOSED, $passwordExposedChecker->passwordExposed($this->getPasswordHashUnlikelyToBeExposed()));
     }
 
-    public function testLocalBundleInjection()
+    public function testLocalBundleInjection(): void
     {
         $pemFiles = glob(__DIR__.'/../../vendor/paragonie/certainty/data/*.pem');
         $bundle = new Bundle(end($pemFiles));
