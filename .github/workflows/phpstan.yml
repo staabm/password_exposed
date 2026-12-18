@@ -27,4 +27,4 @@ jobs:
                     composer-options: '--ansi --prefer-dist'
 
             -   name: Run PHPStan
-                run: vendor/bin/phpstan analyse --no-progress
+                run: composer phpstan
