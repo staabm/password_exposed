@@ -46,6 +46,9 @@
             "dev-master": "3.0-dev"
         }
     },
+    "scripts": {
+        "phpstan": "phpstan analyse"
+    },
     "minimum-stability": "dev",
     "prefer-stable": true,
     "config": {
