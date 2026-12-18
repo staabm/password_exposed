@@ -191,7 +191,7 @@ class PasswordExposedChecker extends AbstractPasswordExposedChecker
     {
         try {
             return $this->getBundleFromCertainty();
-        } catch (\Exception $exception) {
+        } catch (\Throwable $exception) {
             return null;
         }
     }
