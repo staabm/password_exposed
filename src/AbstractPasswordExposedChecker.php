@@ -53,7 +53,7 @@ abstract class AbstractPasswordExposedChecker implements PasswordExposedCheckerI
                 /** @var ResponseInterface $response */
                 $response = $this->makeRequest($hash);
 
-                /** @var string $responseBody */
+                /** @var string $body */
                 $body = $response->getBody()->getContents();
 
                 // cache status
